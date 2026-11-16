@@ -78,10 +78,10 @@ namespace Solucao.Application.Service.Implementations
                 $"Locacao: {request.Titulo}, Locacao cancelada."
             );
 
-        // Remove CANCELADO
+        // Remove CADASTRO-MPT-
         var titulo = Regex.Replace(
             request.Titulo,
-            @"\*+CANCELADO\*+",
+            @"CADASTRO-MPT-",
             "",
             RegexOptions.IgnoreCase
         ).Trim();
