@@ -24,6 +24,8 @@ namespace Solucao.Application.Service.Interfaces
 
         Task<ValidationResult> UpdateObservacao(LogisticsViewModel logistics, Guid loggedUserId);
 
+        Task<ValidationResult> UpdatePlaca(LogisticsViewModel logistics, Guid loggedUserId);
+
         Task<ValidationResult> UpdateDataLog(LogisticsViewModel logistics, Guid loggedUserId);
 
         Task<ValidationResult> UpdateAcessorio(LogisticsViewModel logistics, Guid loggedUserId);

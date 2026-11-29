@@ -55,7 +55,7 @@ namespace Solucao.Application.Service.Implementations
                 item.Equipamento = entity.Calendar?.Equipament?.Name;
                 item.Cidade = entity.Calendar?.Client.City?.Nome;
                 item.Motorista = entity.Driver?.Name;
-                item.Placa = entity.Driver?.Plate;
+                item.Placa = item.Placa == null ?  entity.Driver?.Plate : item.Placa;
                 
             }
 
@@ -336,6 +336,20 @@ namespace Solucao.Application.Service.Implementations
                 return new ValidationResult("Evento não encontrado.");
 
             result.Acessorios = logistics.Acessorios;
+
+            await repository.Update(result);
+          
+            return ValidationResult.Success;
+        }
+
+        public async Task<ValidationResult> UpdatePlaca(LogisticsViewModel logistics, Guid loggedUserId)
+        {
+            var result = await repository.GetById(logistics.Id.Value);
+
+            if (result == null)
+                return new ValidationResult("Evento não encontrado.");
+
+            result.Placa = logistics.Placa;
 
             await repository.Update(result);
           

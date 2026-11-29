@@ -143,6 +143,28 @@ namespace Solucao.API.Controllers
             }
         }
 
+        [HttpPut("atualizar-placa/{id}")]
+        public async Task<IActionResult> UpdatePlaca(Guid id, [FromBody] LogisticsViewModel logistics)
+        {
+            try
+            {
+                logistics.Id = id;
+
+                var user = await userService.GetByName(User.Identity.Name);
+
+                var result = await service.UpdatePlaca(logistics, user.Id);
+
+                if (result != ValidationResult.Success)
+                    return BadRequest(result);
+
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
 
         [HttpPut("atualizar-data-logistica/{id}")]
         public async Task<IActionResult> UpdateDataLog(Guid id, [FromBody] LogisticsViewModel logistics)
