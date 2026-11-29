@@ -167,6 +167,7 @@ namespace Solucao.Application.Service.Implementations
         public async Task SincronizarLocacao(Guid calendarId)
         {
             var calendar = await calendarRepository.GetById(calendarId);
+            bool padrao = false;
 
             if (calendar == null)
                 return;
@@ -175,10 +176,16 @@ namespace Solucao.Application.Service.Implementations
             var motoristaPadrao = motorista.FirstOrDefault();
 
             if (calendar.DriverId == null && motoristaPadrao != null)
+            {
                 calendar.DriverId = motoristaPadrao.Id;
+                padrao = true;
+            }
 
             if (calendar.DriverCollectsId == null && motoristaPadrao != null)
+            {
                 calendar.DriverCollectsId = motoristaPadrao.Id;
+                padrao = true;
+            }
 
             // Busca as logísticas existentes
             var logisticas = await repository.GetByCalendarId(calendarId);
@@ -208,6 +215,11 @@ namespace Solucao.Application.Service.Implementations
                 entrega.Endereco = calendar.Client.Address;
                 entrega.ObservacaoGoogle = calendar.GoogleNote;
                 entrega.Active = true;
+
+                if (padrao)
+                {
+                    entrega.Placa = motoristaPadrao.Plate;
+                }
 
                 
 
@@ -243,7 +255,10 @@ namespace Solucao.Application.Service.Implementations
                 recolha.ObservacaoGoogle = calendar.GoogleNote;
                 recolha.Active = true;
 
-               
+                if (padrao)
+                {
+                    recolha.Placa = motoristaPadrao.Plate;
+                }
 
 
                 if (!logisticas.Any(x => x.Id == recolha.Id))
